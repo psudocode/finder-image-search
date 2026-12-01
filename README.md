@@ -1,32 +1,66 @@
 # Finder Image Search
 
-**Finder Image Search** is a Raycast extension that provides fast and intuitive image searching capabilities across your macOS system. This extension allows you to quickly find images by filename and manage your search directories with ease.
+![Finder Image Search icon](./assets/fis-icon.png)
 
-## Key Features
+A [Raycast](https://www.raycast.com) extension for finding images on your Mac by filename. Search your folders, preview results in a thumbnail grid, then open, copy or drag them into your design tools.
 
-- **Smart Image Search**: Search for images across multiple directories using filename matching
-- **Directory Management**: Add, remove, and manage search directories with a native file picker
-- **Visual Grid Layout**: Browse search results with large image thumbnails in an organized grid
-- **Drag & Drop Support**: Drag images directly from search results to image editors and other applications
-- **Real-time Updates**: Directory changes are applied instantly without manual updates
-- **Recursive Search**: Automatically searches through all subdirectories for comprehensive results
-- **Image Editor Integration**: Quick actions to open images in popular editors (Photoshop, Figma, Sketch, GIMP, Pixelmator Pro)
+## Features
+
+- **Filename search:** Find images across several folders at once, including all subfolders.
+- **Thumbnail grid:** Browse results as large previews, with Quick Look, file size and modified date.
+- **Drag and drop:** Drag a result straight into an editor, a browser upload or a chat.
+- **Quick actions:** Open, show in Finder, copy the path, or copy the file itself.
+- **Open With:** Send an image to Photoshop, Figma, Sketch, GIMP or Pixelmator Pro.
+- **Folder management:** Add and remove search folders with the native file picker. Changes apply right away.
+- **Sensible defaults:** With no folders configured, it searches `~/Pictures`, `~/Desktop` and `~/Downloads` (the ones that exist).
 
 ## Commands
 
-1. **Search Image**: Main search interface with grid-based image browsing, drag-and-drop functionality, and integrated actions
-2. **Manage Directory**: Directory management interface with auto-updating selections and common folder shortcuts
+| Command              | What it does                                                          |
+| -------------------- | --------------------------------------------------------------------- |
+| **Search Image**     | Search by filename and browse, preview, open or copy the results.     |
+| **Manage Directory** | Choose which folders are searched, with shortcuts for common folders. |
 
-## Supported Image Formats
+## Supported formats
 
 JPG, JPEG, PNG, GIF, BMP, WebP, TIFF, SVG, ICO, HEIC
 
-## Use Cases
+## Install (from source)
 
-- Quickly locate images for design projects
-- Browse and organize your photo collections
-- Find screenshots and downloaded images
-- Drag images directly into creative applications
-- Manage search scope across multiple folders
+**Requirements:** macOS, Raycast, Node.js 18+ and npm.
 
-This extension streamlines the image discovery workflow by combining powerful search capabilities with an intuitive visual interface, making it perfect for designers, developers, and anyone who works with images regularly.
+```bash
+git clone https://github.com/psudocode/finder-image-search.git
+cd finder-image-search
+npm install
+npm run dev     # loads the extension into Raycast in development mode
+```
+
+Once `npm run dev` has run, the extension stays available in Raycast. Stop the dev server whenever you like.
+
+### Scripts
+
+| Command            | What it does                                 |
+| ------------------ | -------------------------------------------- |
+| `npm run dev`      | Run the extension in Raycast with hot reload |
+| `npm run build`    | Build the extension (`ray build`)            |
+| `npm run lint`     | Lint with Raycast's ESLint config            |
+| `npm run fix-lint` | Auto-fix lint issues                         |
+
+## Tech stack
+
+TypeScript · React · [Raycast API](https://developers.raycast.com) (`@raycast/api`, `@raycast/utils`)
+
+## Project structure
+
+```
+src/
+  search-image.tsx      # Search Image command (grid, actions, drag and drop)
+  manage-directory.tsx  # Manage Directory command
+assets/
+  fis-icon.png          # Extension icon
+```
+
+## License
+
+MIT, as declared in `package.json`.
