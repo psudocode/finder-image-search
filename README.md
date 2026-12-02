@@ -64,3 +64,7 @@ assets/
 ## License
 
 MIT, as declared in `package.json`.
+
+---
+
+Create with ❤️ Love
